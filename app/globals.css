@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 3px; height: 3px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: #0D0D0D; border-radius: 0; }
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+
+  /* Animation delay helpers */
+  .delay-100  { animation-delay: 100ms; }
+  .delay-200  { animation-delay: 200ms; }
+  .delay-300  { animation-delay: 300ms; }
+  .delay-400  { animation-delay: 400ms; }
+  .delay-500  { animation-delay: 500ms; }
+  .delay-600  { animation-delay: 600ms; }
+  .delay-700  { animation-delay: 700ms; }
+  .delay-800  { animation-delay: 800ms; }
+
+  /* Start invisible — animations fill forwards */
+  .opacity-start { opacity: 0; }
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+:root {
+  --foreground: #0D0D0D;
+  --background: #ffffff;
+  --gold: #C9A96E;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-jost), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0.01em;
+}
+
+/* Focus */
+*:focus-visible {
+  outline: 1px solid #0D0D0D;
+  outline-offset: 2px;
+}
+
+/* ── Luxury link underline animation ─────────────────────────────────────── */
+.link-luxury {
+  position: relative;
+  display: inline-block;
+}
+.link-luxury::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-luxury:hover::after { width: 100%; }
+
+/* ── Shimmer skeleton ─────────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s linear infinite;
+}
+
+/* ── Page section reveals ─────────────────────────────────────────────────── */
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes revealFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Typography ───────────────────────────────────────────────────────────── */
+.font-display { font-family: var(--font-cormorant), Georgia, serif; }
+
+/* ── Component tokens ─────────────────────────────────────────────────────── */
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    @apply bg-black text-white px-8 py-3.5 text-[11px] tracking-widest uppercase font-medium
+           hover:bg-neutral-800 active:scale-[0.98]
+           transition-all duration-300;
+  }
+  .btn-outline {
+    @apply border border-black text-black px-8 py-3.5 text-[11px] tracking-widest uppercase font-medium
+           hover:bg-black hover:text-white active:scale-[0.98]
+           transition-all duration-300;
+  }
+  .btn-ghost {
+    @apply text-[11px] tracking-widest uppercase text-neutral-500
+           hover:text-black transition-colors duration-200;
+  }
+
+  /* Section labels */
+  .label-xs {
+    @apply text-[10px] tracking-ultra uppercase text-neutral-400 font-normal;
+  }
+
+  /* Display heading (Cormorant) */
+  .heading-display {
+    @apply font-display font-light tracking-widest uppercase leading-tight;
+  }
+
+  /* Product name */
+  .product-name {
+    @apply text-sm font-normal tracking-wide text-neutral-900 leading-snug;
+  }
+
+  /* Price */
+  .price-tag {
+    @apply text-sm font-light tracking-widest text-neutral-700;
+  }
+
+  /* Divider */
+  .divider { @apply border-t border-neutral-100; }
+  .divider-dark { @apply border-t border-neutral-800; }
+
+  /* Card */
+  .card-luxury {
+    @apply bg-white border border-neutral-100
+           hover:border-neutral-300
+           transition-colors duration-300;
+  }
+
+  /* Input */
+  .input-luxury {
+    @apply w-full border-b border-neutral-200 bg-transparent py-2.5 text-sm tracking-wide
+           placeholder:text-neutral-300
+           focus:outline-none focus:border-black
+           transition-colors duration-300;
+  }
+}
+
+/* ── Gold accent line ─────────────────────────────────────────────────────── */
+.gold-line {
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+  vertical-align: middle;
+  margin: 0 12px;
+}
+
+/* ── Safe-area helpers for sticky bars (iPhone notch / home indicator) ──────── */
+.pb-safe   { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.safe-bottom { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+
+/* ── Hover image zoom (parent must be overflow-hidden) ────────────────────── */
+.img-zoom img,
+.img-zoom > span > img {
+  transition: transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.img-zoom:hover img,
+.img-zoom:hover > span > img {
+  transform: scale(1.07);
+}
